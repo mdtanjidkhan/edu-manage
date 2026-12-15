@@ -361,6 +361,7 @@ export default function Navbar() {
     { name: "About", href: "/#about" },
     { name: "Features", href: "/#features" },
     { name: "Notice", href: "/notice" },
+    { name: "Live Demo", href: "/live-demo" }, 
     { name: "Contact", href: "/#contact" },
   ];
 
