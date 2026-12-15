@@ -146,3 +146,361 @@ const AboutUs = () => {
 };
 
 export default AboutUs;
+
+
+// "use client";
+
+// import { useState } from "react";
+// import { useRouter } from "next/navigation";
+// import Link from "next/link";
+// import { Shield, GraduationCap, UserCheck, ArrowRight, Lock } from "lucide-react";
+// import toast from "react-hot-toast";
+
+// export default function LiveDemoPage() {
+//   const [loadingRole, setLoadingRole] = useState(null);
+//   const router = useRouter();
+
+//   const handleDemoLogin = async (role) => {
+//     setLoadingRole(role);
+//     try {
+//       // যেহেতু এটি লগইন রুট, তাই এখানে কোনো Authorization টোকেনের প্রয়োজন নেই
+//       const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_SITE_URL}/api/demo/login`, {
+//         method: "POST",
+//         headers: { 
+//           "Content-Type": "application/json" 
+//         },
+//         body: JSON.stringify({ role }),
+//       });
+
+//       const data = await res.json();
+
+//       if (res.ok && data.success) {
+//         // ১. LocalStorage এবং Cookie দুটোতেই টোকেন সেভ করুন
+//         localStorage.setItem("edumanage_demo_token", data.token);
+//         localStorage.setItem("edumanage_demo_user", JSON.stringify(data.user));
+//         document.cookie = `edumanage_demo_token=${data.token}; path=/; max-age=7200;`;
+
+//         toast.success(`Entered Demo as ${role.toUpperCase()}!`);
+
+//         // ২. সংশ্লিষ্ট ড্যাশবোর্ডে রিডাইরেক্ট করুন
+//         if (role === "admin") router.push("/dashboard/admin");
+//         else if (role === "teacher") router.push("/dashboard/teacher");
+//         else router.push("/dashboard/student");
+//       } else {
+//         toast.error(data.message || "Failed to start demo session.");
+//       }
+//     } catch (error) {
+//       console.error("Demo login error:", error);
+//       toast.error("Server connection error.");
+//     } finally {
+//       setLoadingRole(null);
+//     }
+//   };
+
+//   return (
+//     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4 sm:p-8 relative overflow-hidden font-sans">
+//       {/* Background Ambient Glows */}
+//       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
+//       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
+
+//       <div className="max-w-4xl w-full space-y-8 relative z-10">
+        
+//         {/* Header */}
+//         <div className="text-center space-y-3">
+//           <Link href="/" className="text-2xl font-black tracking-tight text-white inline-block">
+//             Edu<span className="text-purple-400">Manage</span>
+//           </Link>
+//           <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-400 rounded-full text-xs font-semibold uppercase tracking-wider">
+//             <Lock className="w-3.5 h-3.5" /> Read-Only Live Demo Mode
+//           </div>
+//           <h1 className="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+//             Explore EduManage Live
+//           </h1>
+//           <p className="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">
+//             Select any role below to instantly experience the fully-functional school management system with real database records. No password required.
+//           </p>
+//         </div>
+
+//         {/* Role Cards Grid */}
+//         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+          
+//           {/* Admin Role Card */}
+//           <div 
+//             onClick={() => handleDemoLogin("admin")}
+//             className="group bg-slate-900/80 border border-slate-800 hover:border-purple-500/50 rounded-3xl p-6 shadow-xl backdrop-blur-xl cursor-pointer transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+//           >
+//             <div className="space-y-4">
+//               <div className="w-12 h-12 rounded-2xl bg-purple-600/20 text-purple-400 border border-purple-500/30 flex items-center justify-center group-hover:scale-110 transition">
+//                 <Shield className="w-6 h-6" />
+//               </div>
+//               <h2 className="text-xl font-bold text-white">Admin Portal</h2>
+//               <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+//                 Full system oversight, teacher & student management, fee approvals, financial summaries, notices, and institutional configurations.
+//               </p>
+//             </div>
+//             <div className="pt-6 flex items-center justify-between text-xs font-semibold text-purple-400 group-hover:text-purple-300">
+//               <span>{loadingRole === 'admin' ? 'Launching...' : 'Explore as Admin'}</span>
+//               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+//             </div>
+//           </div>
+
+//           {/* Teacher Role Card */}
+//           <div 
+//             onClick={() => handleDemoLogin("teacher")}
+//             className="group bg-slate-900/80 border border-slate-800 hover:border-indigo-500/50 rounded-3xl p-6 shadow-xl backdrop-blur-xl cursor-pointer transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+//           >
+//             <div className="space-y-4">
+//               <div className="w-12 h-12 rounded-2xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center group-hover:scale-110 transition">
+//                 <UserCheck className="w-6 h-6" />
+//               </div>
+//               <h2 className="text-xl font-bold text-white">Teacher Portal</h2>
+//               <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+//                 Class routines, student attendance tracking, academic grade publishing, homework assignments, and departmental notes.
+//               </p>
+//             </div>
+//             <div className="pt-6 flex items-center justify-between text-xs font-semibold text-indigo-400 group-hover:text-indigo-300">
+//               <span>{loadingRole === 'teacher' ? 'Launching...' : 'Explore as Teacher'}</span>
+//               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+//             </div>
+//           </div>
+
+//           {/* Student Role Card */}
+//           <div 
+//             onClick={() => handleDemoLogin("student")}
+//             className="group bg-slate-900/80 border border-slate-800 hover:border-blue-500/50 rounded-3xl p-6 shadow-xl backdrop-blur-xl cursor-pointer transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+//           >
+//             <div className="space-y-4">
+//               <div className="w-12 h-12 rounded-2xl bg-blue-600/20 text-blue-400 border border-blue-500/30 flex items-center justify-center group-hover:scale-110 transition">
+//                 <GraduationCap className="w-6 h-6" />
+//               </div>
+//               <h2 className="text-xl font-bold text-white">Student Portal</h2>
+//               <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+//                 Personal fee portal, bKash payment history, digital library access, academic results, attendance records, and notices.
+//               </p>
+//             </div>
+//             <div className="pt-6 flex items-center justify-between text-xs font-semibold text-blue-400 group-hover:text-blue-300">
+//               <span>{loadingRole === 'student' ? 'Launching...' : 'Explore as Student'}</span>
+//               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+//             </div>
+//           </div>
+
+//         </div>
+
+//         {/* Footer Note */}
+//         <div className="text-center text-xs text-slate-500 pt-4">
+//           Protected by EduManage Security Gateway. All mutation requests are disabled in demo mode.
+//         </div>
+
+//       </div>
+//     </div>
+//   );
+// }
+
+
+
+
+
+
+
+// "use client";
+
+// import { useState } from "react";
+// import { useRouter } from "next/navigation";
+// import Link from "next/link";
+// import {
+//   Shield,
+//   GraduationCap,
+//   UserCheck,
+//   ArrowRight,
+//   Lock,
+// } from "lucide-react";
+// import toast from "react-hot-toast";
+
+// const DEMO_ROLES = [
+//   {
+//     role: "admin",
+//     title: "Admin Portal",
+//     description:
+//       "Full system oversight, teacher & student management, fee approvals, financial summaries, notices, and institutional configurations.",
+//     icon: Shield,
+//     color: "purple",
+//   },
+//   {
+//     role: "teacher",
+//     title: "Teacher Portal",
+//     description:
+//       "Class routines, student attendance tracking, academic grade publishing, homework assignments, and departmental notes.",
+//     icon: UserCheck,
+//     color: "indigo",
+//   },
+//   {
+//     role: "student",
+//     title: "Student Portal",
+//     description:
+//       "Personal fee portal, digital library access, academic results, attendance records, and notices.",
+//     icon: GraduationCap,
+//     color: "blue",
+//   },
+// ];
+
+// export default function LiveDemoPage() {
+//   const [loadingRole, setLoadingRole] = useState(null);
+//   const router = useRouter();
+
+//   const handleDemoLogin = async (role) => {
+//     if (loadingRole) return;
+
+//     setLoadingRole(role);
+
+//     try {
+//       const serverUrl = process.env.NEXT_PUBLIC_SERVER_SITE_URL;
+
+//       if (!serverUrl) {
+//         throw new Error("Backend server URL is not configured.");
+//       }
+
+//       const res = await fetch(`${serverUrl}/api/demo/login`, {
+//         method: "POST",
+//         headers: {
+//           "Content-Type": "application/json",
+//         },
+//         body: JSON.stringify({ role }),
+//       });
+
+//       const data = await res.json();
+
+//       if (!res.ok || !data.success || !data.token) {
+//         throw new Error(data.message || "Failed to start demo session.");
+//       }
+
+//       // Temporary token storage.
+//       // Replace with HttpOnly cookie flow when backend supports it.
+//       localStorage.setItem("edumanage_demo_token", data.token);
+//       localStorage.setItem(
+//         "edumanage_demo_user",
+//         JSON.stringify(data.user)
+//       );
+
+     
+// document.cookie = `edumanage_demo_token=${data.token}; path=/; max-age=7200;`;
+//       toast.success(`Entered Demo as ${role.toUpperCase()}!`);
+
+//       const dashboardRoutes = {
+//         admin: "/dashboard/admin",
+//         teacher: "/dashboard/teacher",
+//         student: "/dashboard/student",
+//       };
+
+//       router.push(dashboardRoutes[role]);
+//     } catch (error) {
+//       console.error("Demo login error:", error.message);
+//       toast.error(error.message || "Server connection error.");
+//       setLoadingRole(null);
+//     }
+//   };
+
+//   return (
+//     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4 sm:p-8 relative overflow-hidden font-sans">
+//       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
+
+//       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
+
+//       <div className="max-w-4xl w-full space-y-8 relative z-10">
+//         <div className="text-center space-y-3">
+//           <Link
+//             href="/"
+//             className="text-2xl font-black tracking-tight text-white inline-block"
+//           >
+//             Edu<span className="text-purple-400">Manage</span>
+//           </Link>
+
+//           <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-400 rounded-full text-xs font-semibold uppercase tracking-wider">
+//             <Lock className="w-3.5 h-3.5" />
+//             Read-Only Live Demo Mode
+//           </div>
+
+//           <h1 className="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+//             Explore EduManage Live
+//           </h1>
+
+//           <p className="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">
+//             Select any role below to experience EduManage.
+//             Explore real database records with restricted,
+//             read-only access. No password required.
+//           </p>
+//         </div>
+
+//         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+//           {DEMO_ROLES.map((item) => {
+//             const Icon = item.icon;
+//             const isLoading = loadingRole === item.role;
+//             const isDisabled = loadingRole !== null;
+
+//             const colors = {
+//               purple: {
+//                 border: "hover:border-purple-500/50",
+//                 icon: "bg-purple-600/20 text-purple-400 border-purple-500/30",
+//                 text: "text-purple-400 group-hover:text-purple-300",
+//               },
+//               indigo: {
+//                 border: "hover:border-indigo-500/50",
+//                 icon: "bg-indigo-600/20 text-indigo-400 border-indigo-500/30",
+//                 text: "text-indigo-400 group-hover:text-indigo-300",
+//               },
+//               blue: {
+//                 border: "hover:border-blue-500/50",
+//                 icon: "bg-blue-600/20 text-blue-400 border-blue-500/30",
+//                 text: "text-blue-400 group-hover:text-blue-300",
+//               },
+//             };
+
+//             const style = colors[item.color];
+
+//             return (
+//               <button
+//                 key={item.role}
+//                 type="button"
+//                 disabled={isDisabled}
+//                 onClick={() => handleDemoLogin(item.role)}
+//                 className={`group text-left bg-slate-900/80 border border-slate-800 ${style.border} rounded-3xl p-6 shadow-xl backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0`}
+//               >
+//                 <div className="space-y-4">
+//                   <div
+//                     className={`w-12 h-12 rounded-2xl border flex items-center justify-center transition ${style.icon} group-hover:scale-110`}
+//                   >
+//                     <Icon className="w-6 h-6" />
+//                   </div>
+
+//                   <h2 className="text-xl font-bold text-white">
+//                     {item.title}
+//                   </h2>
+
+//                   <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+//                     {item.description}
+//                   </p>
+//                 </div>
+
+//                 <div
+//                   className={`pt-6 flex items-center justify-between text-xs font-semibold ${style.text}`}
+//                 >
+//                   <span>
+//                     {isLoading
+//                       ? "Launching..."
+//                       : `Explore as ${item.role}`}
+//                   </span>
+
+//                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+//                 </div>
+//               </button>
+//             );
+//           })}
+//         </div>
+
+//         <div className="text-center text-xs text-slate-500 pt-4">
+//           Protected by EduManage Security Gateway.
+//           All mutation requests are disabled in demo mode.
+//         </div>
+//       </div>
+//     </div>
+//   );
+// }

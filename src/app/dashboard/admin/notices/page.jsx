@@ -2,6 +2,7 @@
 "use client";
 import { authClient } from "@/lib/auth-client";
 import { useEffect, useState } from "react";
+import CalendarTab from "@/components/admin/calendar/CalendarTab";
 import toast from "react-hot-toast"; // 👈 react-hot-toast Import
 import { 
   FiBell, 
@@ -20,7 +21,7 @@ export default function AdminNoticesPage() {
   const [submitting, setSubmitting] = useState(false);
   const [editingId, setEditingId] = useState(null); // Track notice being edited
   const [deleteCandidate, setDeleteCandidate] = useState(null); // 👈 Delete Modal State
-
+ const [activeTab, setActiveTab] = useState("notices");
   const [formData, setFormData] = useState({
     title: "",
     description: "",
@@ -149,7 +150,32 @@ export default function AdminNoticesPage() {
           Publish and manage official announcements for students, teachers, and staff.
         </p>
       </div>
+   {/* celender */}
 
+     <div role="tablist" className="tabs tabs-box w-fit">
+  <button
+    type="button"
+    role="tab"
+    onClick={() => setActiveTab("notices")}
+    className={`tab ${activeTab === "notices" ? "tab-active" : ""}`}
+  >
+    Notices
+  </button>
+  <button
+    type="button"
+    role="tab"
+    onClick={() => setActiveTab("calendar")}
+    className={`tab ${activeTab === "calendar" ? "tab-active" : ""}`}
+  >
+    Academic Calendar
+  </button>
+</div>
+
+
+
+      {/* celender */}
+      
+      {activeTab === "notices" && (                    
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Create/Edit Notice Form */}
         <div className="lg:col-span-1">
@@ -312,6 +338,9 @@ export default function AdminNoticesPage() {
           )}
         </div>
       </div>
+      )}  
+
+       {activeTab === "calendar" && <CalendarTab />}
 
       {/*  CONFIRM DELETE MODAL */}
       {deleteCandidate && (
