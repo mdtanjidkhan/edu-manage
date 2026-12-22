@@ -1,8 +1,16 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { createLimiter, getClientIp } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+// প্রতি IP থেকে ১০ মিনিটে সর্বোচ্চ ১০ বার demo লগইন
+const demoLoginLimiter = createLimiter({
+  name: "demo-login",
+  limit: 3,
+  windowSeconds: 600,
+});
 
 // ড্যাশবোর্ডের URL আপনার প্রজেক্ট অনুযায়ী বদলে নিন
 const DEMO_ACCOUNTS = {
@@ -25,6 +33,14 @@ const DEMO_ACCOUNTS = {
 
 export async function POST(request) {
   try {
+    const { success, retryAfter } = await demoLoginLimiter(getClientIp(request));
+    if (!success) {
+      return NextResponse.json(
+        { success: false, message: "অনেকবার চেষ্টা হয়েছে, কিছুক্ষণ পরে আবার করুন।" },
+        { status: 429, headers: { "Retry-After": String(retryAfter) } }
+      );
+    }
+
     const body = await request.json().catch(() => ({}));
     const role = typeof body.role === "string" ? body.role : "";
 

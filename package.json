@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.6.26",
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
     "better-auth": "^1.6.26",
     "html2pdf.js": "^0.14.0",
     "lucide-react": "^1.46.0",
