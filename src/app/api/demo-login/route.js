@@ -17,17 +17,17 @@ const DEMO_ACCOUNTS = {
   admin: {
     email: process.env.DEMO_ADMIN_EMAIL,
     password: process.env.DEMO_ADMIN_PASSWORD,
-    redirectTo: "/dashboard",
+    redirectTo: "/dashboard/admin",
   },
   teacher: {
     email: process.env.DEMO_TEACHER_EMAIL,
     password: process.env.DEMO_TEACHER_PASSWORD,
-    redirectTo: "/dashboard",
+    redirectTo: "/dashboard/teacher",
   },
   student: {
     email: process.env.DEMO_STUDENT_EMAIL,
     password: process.env.DEMO_STUDENT_PASSWORD,
-    redirectTo: "/dashboard",
+    redirectTo: "/dashboard/student",
   },
 };
 

@@ -8,8 +8,6 @@ export async function proxy(request) {
         headers: await headers()  
 
     })
-    console.log(session);
-   console.log("auth:", auth);
     if(!session){
         return NextResponse.redirect(new URL('/login', request.url))
     }

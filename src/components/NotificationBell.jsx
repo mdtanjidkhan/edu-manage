@@ -49,11 +49,7 @@ export default function NotificationBell({ user }) {
       if (!res.ok) {
         throw new Error("Failed to fetch notifications");
       }
-
       const data = await res.json();
-
-      console.log("Notification data:", data);
-
       const list =
         data?.notifications ||
         (Array.isArray(data) ? data : []);
